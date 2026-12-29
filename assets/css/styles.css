@@ -1516,3 +1516,93 @@ body.dark-theme{
     right: 3rem;
   }
 }
+
+
+
+
+/*=============== HOME BACKGROUND IMAGE ===============*/
+.home {
+  position: relative;
+  isolation: isolate; /* keeps the background layer inside this section only */
+}
+
+.home::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../img/hero-bg.jpeg") center / cover no-repeat;
+  opacity: 0.45;      /* lower = fainter, try 0.08 to 0.2 */
+  z-index: -1;
+  pointer-events: none;
+}
+
+
+/*=============== BOLDER HOME SOCIAL ICONS ===============*/
+.home__social-link {
+  background-color: #000;   /* solid black box */
+  color: #fff;              /* white icon */
+  opacity: 1;
+  font-size: 1.5rem;        /* bigger icon */
+}
+
+.home__social-link i {
+  font-weight: 700;
+}
+
+.home__social-link:hover {
+  background-color: #ff4500; /* matches your orange accent, change as you like */
+  color: #fff;
+}
+
+
+
+
+/*=============== SERVICES: CENTERED & BOLDER ===============*/
+.services__container {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 400px));
+  justify-content: center;   /* centers the cards on the page */
+  align-items: stretch;      /* both cards get equal height */
+  gap: 2.5rem;
+}
+
+.services__card {
+  transition: transform 0.3s ease;
+}
+
+.services__card:hover {
+  transform: translateY(-8px);
+}
+
+.services__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;       /* centers icon, title and text */
+  text-align: center;
+  padding: 2.5rem 1.75rem;
+}
+
+.services__icon {
+  margin-inline: auto;
+  margin-bottom: 1.5rem;
+}
+
+.services__title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+}
+
+.services__description {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.7;
+  color: black;            /* darker, more readable text */
+}
+
+/* Centers the "Services." heading */
+.services .section__title-2 {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+
