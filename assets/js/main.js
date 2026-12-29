@@ -42,27 +42,31 @@ window.addEventListener('scroll', shadowHeader)
 const contactForm = document.getElementById('contact-form'),
       contactMessage = document.getElementById('contact-message')
 
-const sendEmail = (e) =>{
-    e.preventDefault()
+const sendEmail = (e) => {
+  e.preventDefault()
 
-    // serviceID - templateID - #form - publicKey
-    emailjs.sendForm('service_12u2cb9','template_tuxx1u6','#contact-form','RmSTt5Jn9iTNXeh_6')
-    .then(() =>{
-      // Show sent message
+  const formData = new FormData(contactForm)
+  formData.append('access_key', '658aad91-d5c6-45d9-9a72-62bb918b0831')
+
+  fetch('https://api.web3forms.com/submit', {
+    method: 'POST',
+    body: formData
+  })
+  .then(res => res.json())
+  .then(data => {
+    console.log('Web3Forms response:', data)
+    if (data.success) {
       contactMessage.textContent = 'Message sent successfully ✅'
-
-      // Remove message after five seconds
-      setTimeout(() =>{
-        contactMessage.textContent = ''
-      }, 5000)
-
-       // Clear input fields
-       contactForm.reset()
-
-    }, () =>{
-      // Show error message
-      contactMessage.textContent = 'Message not sent (service error) ❌'
-    })
+      contactForm.reset()
+    } else {
+      contactMessage.textContent = 'Message not sent (' + data.message + ') ❌'
+    }
+    setTimeout(() => { contactMessage.textContent = '' }, 5000)
+  })
+  .catch((error) => {
+    console.log('Fetch error:', error)
+    contactMessage.textContent = 'Message not sent (network error) ❌'
+  })
 }
 
 contactForm.addEventListener('submit', sendEmail)
@@ -77,25 +81,25 @@ const scrollUp = () =>{
 window.addEventListener('scroll', scrollUp)
 
 /*=============== SCROLL SECTIONS ACTIVE LINK ===============*/
-const sections = document.querySelectorAll('section[id]')
+// const sections = document.querySelectorAll('section[id]')
     
-const scrollActive = () =>{
-  	const scrollDown = window.scrollY
+// const scrollActive = () =>{
+//   	const scrollDown = window.scrollY
 
-	sections.forEach(current =>{
-		const sectionHeight = current.offsetHeight,
-			  sectionTop = current.offsetTop - 58,
-			  sectionId = current.getAttribute('id'),
-			  sectionsClass = document.querySelector('.nav__menu a[href*=' + sectionId + ']')
+// 	sections.forEach(current =>{
+// 		const sectionHeight = current.offsetHeight,
+// 			  sectionTop = current.offsetTop - 58,
+// 			  sectionId = current.getAttribute('id'),
+// 			  sectionsClass = document.querySelector('.nav__menu a[href*=' + sectionId + ']')
 
-		if(scrollDown > sectionTop && scrollDown <= sectionTop + sectionHeight){
-			sectionsClass.classList.add('active-link')
-		}else{
-			sectionsClass.classList.remove('active-link')
-		}                                                    
-	})
-}
-window.addEventListener('scroll', scrollActive)
+// 		if(scrollDown > sectionTop && scrollDown <= sectionTop + sectionHeight){
+// 			sectionsClass.classList.add('active-link')
+// 		}else{
+// 			sectionsClass.classList.remove('active-link')
+// 		}                                                    
+// 	})
+// }
+// window.addEventListener('scroll', scrollActive)
 
 /*=============== DARK LIGHT THEME ===============*/
 const themeButton = document.getElementById('theme-button')
